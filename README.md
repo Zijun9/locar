@@ -1,16 +1,17 @@
-# Where Linear-Attention Code Models Lose Cross-File Names and How to Read Them Back
+# LoCaR: Located Cache Read-out
+
+**Where Linear-Attention Code Models Lose Cross-File Names and How to Read Them Back**
 
 Code, result tables and the xfile-names benchmark for the UCLA CS239 (Fall 2026) course project report
-*Where Linear-Attention Code Models Lose Cross-File Names and How to Read Them Back*
 (Yeqiao Fu, Zijun Gao, Steven Li, Feiyang Zhou).
 
 A code model can complete a call with the wrong function or class name even when the correct name is in a snippet the
 retriever put in the prompt. We compare linear-attention models (GLA, DeltaNet, Gated DeltaNet) with Transformers
 **trained on the same data** and find that the gap is largest when the target name appears only in another file. We
 localize where the name is lost (about five layers per model), show that delta-rule models lose it by **erasure** from
-later writes while GLA loses it by **decay**, and use this diagnosis to place a small **learned read-out** (0.66M
-trainable parameters at 1.3B, frozen backbone, 10M training tokens) that reads the name back from a cache of the
-layer's own keys and values.
+later writes while GLA loses it by **decay**, and use this diagnosis to place **LoCaR (Located Cache Read-out)**: a small learned read-out (0.66M
+trainable parameters at 1.3B, frozen backbone, 10M training tokens) at the diagnosed layers that reads the name back
+from a cache of the layer's own keys and values.
 
 ## Headline result
 
@@ -18,7 +19,7 @@ Cross-file-only items, first-identifier accuracy (the first identifier the model
 *Gap closed* = gain / (reference − plain), where the reference is the same group's Transformer with a LoRA of matched
 parameter count. Models are compared only within their training-data group. Paired bootstrap 95% CIs.
 
-| benchmark | model | plain | + learned read-out | gain [95% CI] | gap closed |
+| benchmark | model | plain | + LoCaR | gain [95% CI] | gap closed |
 |---|---|---|---|---|---|
 | CrossCodeEval (363) | m-a-p GDN 1.3B | 20.7 | 34.7 | +14.0 [+10.2, +17.6] | 61% |
 | | m-a-p DeltaNet 1.3B | 21.2 | 33.9 | +12.7 [+9.1, +16.3] | 57% |
@@ -33,13 +34,14 @@ parameter count. Models are compared only within their training-data group. Pair
 For fla-hub DeltaNet 2.7B the layer-selection rule and training settings were fixed before it was evaluated. Every
 number in the report, with its source file and the script that computed it, is in
 [docs/FROZEN_NUMBERS.md](docs/FROZEN_NUMBERS.md) (machine-readable: [docs/frozen_numbers.json](docs/frozen_numbers.json)).
-The read-out does not help GLA, which loses names by decay rather than erasure.
+LoCaR does not help GLA, which loses names by decay rather than erasure; the same module at random layers gains
+little (+1.7 vs +14.0 on GDN), so the placement found by the diagnosis is what makes it work.
 
 ## Repository layout
 
 | folder | contents |
 |---|---|
-| [`tpu/`](tpu/) | main code: pure-PyTorch port of the fla kernels (`fla_torch.py`) for TPU / any device, teacher-forced scoring (`tf_eval.py`), generation with fixes and the read-out (`fix_eval.py`, `static_gen.py`), the learned read-out and LoRA controls (`attn_branch.py`, `train_branch.py`), training data (`build_train_data.py`, `build_train_masks.py`), retention attribution (`retention.py`, `run_retention.py`), Long Code Arena conversion (`build_lca_cceval.py`), analyses (`analyze_*.py`), tables and figures (`make_frozen.py`, `make_figures.py`), tests (`test_*.py`) |
+| [`tpu/`](tpu/) | main code: pure-PyTorch port of the fla kernels (`fla_torch.py`) for TPU / any device, teacher-forced scoring (`tf_eval.py`), generation with fixes and the read-out (`fix_eval.py`, `static_gen.py`), LoCaR and the LoRA controls (`attn_branch.py`, `train_branch.py`; `--kind lro`), training data (`build_train_data.py`, `build_train_masks.py`), retention attribution (`retention.py`, `run_retention.py`), Long Code Arena conversion (`build_lca_cceval.py`), analyses (`analyze_*.py`), tables and figures (`make_frozen.py`, `make_figures.py`), tests (`test_*.py`) |
 | [`lib/`](lib/) | shared modules: benchmark prompts and metrics, model loading, the NVIDIA 8B hybrid, an SDPA stand-in for flash-attn (`lib/shims/`) |
 | [`sol_gpu/`](sol_gpu/) | first phase on A100 GPUs with the fla Triton kernels: gap measurement, controlled insertion test, state restore, decay vs. overwrite, attention masking in hybrids, tuned lens, training-free fixes |
 | [`benchmark/`](benchmark/) | **xfile-names v1**: 3852 Python items, 6 name categories × 3 distance bins × 214 (builder, item list, statistics) |
@@ -48,7 +50,7 @@ The read-out does not help GLA, which loses names by decay rather than erasure.
 | [`docs/`](docs/) | frozen numbers and figures used in the report |
 
 Older notes and file names use short codes: P1 = training-free cache read-out (`p1_*.md`, `fix_eval` modes `vwb*`);
-vwbb = that read-out with a per-head budget; v3m = the learned read-out; B1 = prompt repetition / snippet placement;
+vwbb = that read-out with a per-head budget; v3m = LoCaR (the learned read-out; `lro` in code); B1 = prompt repetition / snippet placement;
 B3 = erase protection; Exp A = retention attribution; combo = state refresh + name-only context-aware decoding; Sol
 halves = the two halves of the 363 CrossCodeEval cross-file-only items used for two-fold layer selection
 (`results_tpu/sol_halves.json`).
@@ -94,7 +96,7 @@ python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline   --tag transforme
 # 3. How it is lost: retention attribution (CPU, fp32)
 PJRT_DEVICE=CPU python tpu/run_retention.py --tag gdn --procs 4 --threads 12
 
-# 4. Learned read-out: training data, masks, training (5 located layers), evaluation
+# 4. LoCaR: training data, masks, training at the 5 located layers, evaluation
 python tpu/build_train_data.py  --tok m-a-p/1.3B-100B-GatedDeltaNet-pure --name map --tokens 60000000
 python tpu/build_train_masks.py --tok m-a-p/1.3B-100B-GatedDeltaNet-pure --name map --procs 32
 python tpu/train_branch.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --layer 17 --kind lro \
@@ -116,7 +118,7 @@ lowest-share layers, seeds, training tokens) are described in
 [`experiments/v3m_extensions.md`](experiments/v3m_extensions.md).
 
 **Not included**: per-item model outputs, tensors, logs and checkpoints (the tables in `results_tpu/` and `docs/` were
-computed from them); trained read-out weights may be released separately.
+computed from them); trained LoCaR weights may be released separately.
 
 ## Method rules we followed
 
@@ -128,7 +130,7 @@ computed from them); trained read-out weights may be released separately.
 ## Team
 
 - **Zijun Gao**: project direction and experimental design; GPU and TPU experiments (gap measurement, state restore,
-  decay/erase counterfactuals, retention attribution, training-free fixes, the learned read-out and its controls); TPU
+  decay/erase counterfactuals, retention attribution, training-free fixes, LoCaR and its controls); TPU
   port; repository and result tables.
 - **Feiyang Zhou**: the xfile-names v1 benchmark (`benchmark/`).
 - **Steven Li**: Long Code Arena conversion and evaluation; team TPU access.
@@ -137,7 +139,7 @@ computed from them); trained read-out weights may be released separately.
 ## Citation
 
 ```bibtex
-@misc{fu2026crossfilenames,
+@misc{fu2026locar,
   title  = {Where Linear-Attention Code Models Lose Cross-File Names and How to Read Them Back},
   author = {Fu, Yeqiao and Gao, Zijun and Li, Steven and Zhou, Feiyang},
   year   = {2026},

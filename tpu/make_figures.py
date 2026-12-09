@@ -60,7 +60,7 @@ def fig_a(J):
                     continue
                 p, q = c["gap_plain_vs_T_plain"], c["gap_readout_vs_T_plain"]
                 ax.bar(k - 0.19, p[0], 0.36, color=PLAIN, yerr=err(p), capsize=3, label="plain" if k == 0 else None)
-                ax.bar(k + 0.19, q[0], 0.36, color=READ, yerr=err(q), capsize=3, label="+ learned read-out" if k == 0 else None)
+                ax.bar(k + 0.19, q[0], 0.36, color=READ, yerr=err(q), capsize=3, label="+ LoCaR" if k == 0 else None)
             ax.axhline(0, color="black", lw=1)
             ax.set_xticks(range(len(models)))
             ax.set_xticklabels(labels)
@@ -97,7 +97,7 @@ def fig_b(J):
     ax.set_xticks(range(len(models)))
     ax.set_xticklabels([("m-a-p " if m.startswith("m-a-p") else "fla-hub ") + SHORT[m] for m in models], fontsize=11)
     ax.set_ylabel("gap closed (%)")
-    ax.set_title("Share of the gap to the matched Transformer + LoRA closed by the learned read-out")
+    ax.set_title("Share of the gap to the matched Transformer + LoRA closed by LoCaR")
     ax.legend(frameon=False, ncol=3, loc="upper left")
     fig.tight_layout()
     save(fig, "b_gap_closed_matched")
@@ -121,7 +121,7 @@ def fig_c(J):
         d = X["readout"][nm]
         ys = [d[b]["prefix_gap_with_readout"] for b in bins]
         ax.errorbar([v + 0.06 for v in x], [y[0] for y in ys], yerr=[[y[0] - y[1] for y in ys], [y[2] - y[0] for y in ys]],
-                    color=col, ls="--", marker="o", mfc="white", capsize=3, label=f"{nm} + learned read-out")
+                    color=col, ls="--", marker="o", mfc="white", capsize=3, label=f"{nm} + LoCaR")
     ax.axhline(0, color="black", lw=1)
     ax.set_xticks(x)
     ax.set_xticklabels([f"{b} tokens" for b in bins])
@@ -137,7 +137,7 @@ def fig_d(J):
     """Controls on m-a-p GDN, CrossCodeEval Python."""
     C = J["controls_gdn_cceval"]
     order = list(C)
-    lab = {order[0]: "learned read-out\n(5 located layers)", order[1]: "LoRA rank 8\n(same params)",
+    lab = {order[0]: "LoCaR\n(5 located layers)", order[1]: "LoRA rank 8\n(same params)",
            order[2]: "LoRA rank 64\n(8x params)", order[3]: "LoRA rank 64\n(random layers)",
            order[4]: "read-out\n(random layers)", order[5]: "read-out\n(lowest-share layers)",
            order[6]: "training-free\nread-out"}
@@ -186,7 +186,7 @@ def fig_e(J):
     axes[1].set_xlim(-0.6, 1.6)
     axes[1].set_ylim(0, None)
     axes[1].set_title("seeds (10M tokens)")
-    fig.suptitle("Learned read-out, CrossCodeEval Python cross-file items (95% CI)")
+    fig.suptitle("LoCaR, CrossCodeEval Python cross-file items (95% CI)")
     fig.tight_layout()
     save(fig, "e_tokens_seeds")
 
