@@ -55,6 +55,18 @@ B3 = erase protection; Exp A = retention attribution; combo = state refresh + na
 halves = the two halves of the 363 CrossCodeEval cross-file-only items used for two-fold layer selection
 (`results_tpu/sol_halves.json`).
 
+## Quick start (CPU, no data, no model download)
+
+```bash
+git clone https://github.com/Zijun9/locar && cd locar
+python -m venv .venv && source .venv/bin/activate
+pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+pip install --no-deps flash-linear-attention==0.5.2 fla-core==0.5.2
+bash tpu/run_cpu_checks.sh            # kernel ports vs fla / transformers references, LCA conversion
+python tpu/make_figures.py            # redraws the report's figures from docs/frozen_numbers.json
+```
+
 ## Setup
 
 **Models** (Hugging Face): m-a-p 1.3B group (`m-a-p/transformer_1.3B_baseline`, `m-a-p/1.3B-100B-GLA-pure`,

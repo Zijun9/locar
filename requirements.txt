@@ -1,0 +1,16 @@
+# CPU / GPU analysis environment (tested on CPU with Python 3.13, torch 2.9.0).
+# TPU runs use tpu/requirements-txla.txt instead (torch_xla 2.9.0).
+# flash-linear-attention and fla-core are installed separately with --no-deps (see README, "Quick start").
+torch==2.9.0
+transformers==4.55.4
+einops
+safetensors
+sentencepiece
+tokenizers
+numpy
+pandas
+pyarrow
+matplotlib
+rank_bm25
+tree_sitter
+tree_sitter_python

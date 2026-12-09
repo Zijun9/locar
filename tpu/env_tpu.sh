@@ -1,5 +1,5 @@
 # source this before running anything on the TPU VM (the Sol counterpart is ../sol_gpu/env.sh)
-source ~/.venvs/txla/bin/activate
+[ -f ~/.venvs/txla/bin/activate ] && source ~/.venvs/txla/bin/activate   # the TPU venv from tpu/README.md, if present
 TPU_REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export HF_HOME=~/hf HF_HUB_OFFLINE=1
 export PYTHONPATH=$TPU_REPO/tpu:$TPU_REPO/lib:$TPU_REPO/lib/shims
