@@ -1,0 +1,15 @@
+# Long Code Arena in the CrossCodeEval format (experiments/long_code_arena.md): 7991 items, 604 cross-file-only.
+# Already done, do not redo: the data is built from all four splits and the id lists are in git (results_tpu/lca_ids/).
+# An account without $CCEVAL_DIR/lca/ copies those two files (about 300 MB) from one that has them; rebuild only if
+# that is impossible (lca_ids.py is not needed again):
+#   python tpu/build_lca_cceval.py --download && python tpu/build_lca_cceval.py
+# Nothing is scored twice: every job skips ids already in its output (a job with none left never starts the TPU), and
+# the _full runs of section 2 start from the _xfile rows of section 1 (identical rows: --subset only filters ids).
+# 1. cross-file-only names (604 items), every m-a-p model, with and without the cross-file block
+# 2. the other buckets (name in file / not in the prompt): all 7991 items with the block, for the Transformer and the
+#    two models that get the read-out (about three times the items of a CrossCodeEval Python run)
+# 3. cache read-out with the CrossCodeEval Python layers and settings, no re-pick (as for Java), on the 2360 items of
+#    results_tpu/lca_ids/eval.txt; same-path plain = tau 2. The gate shares come first (CPU, one at a time):
+#      for t in gdn deltanet; do [ -s results_tpu/gate/${t}_lca.pt ] || PJRT_DEVICE=CPU python tpu/run_gate.py --tag $t \
+#        --lang lca --only_ids results_tpu/lca_ids/eval.txt --procs 4 --threads 12; done
+# 4. python tpu/analyze_lca.py   ->  results_tpu/buckets_lca.md

@@ -1,0 +1,12 @@
+# 2026-11-10 19:00 UTC verification of the fla-hub DN result, sanity controls, GLA (coordinator list), ahead of the earlier controls
+# 2026-11-10 16:30 UTC fairness and placement controls for v3m (coordinator list); every job runs with $CHIP set
+# 2026-11-10 22:20 UTC widen the v3m evidence (coordinator list): fla-hub DN 2.7B, seeds, size curve, import-only harm, GDN 24-1 hybrid
+# 2026-11-10 23:05 UTC NVIDIA 8B at 4k context, evaluation only (experiments/nv8b_long_context.md); after all earlier jobs
+
+# 2026-11-11 03:40 UTC matched T 2.7B + LoRA (amendment 4), ahead of the seeds
+# 2026-11-10 23:00 UTC seeds moved to the end (after the 8B evaluation), none cancelled
+# 2026-11-11 06:50 UTC v3m extensions (experiments/v3m_extensions.md): Java transfer, LoRA rank 64, RepoBench matched gap
+# 2026-11-17 00:20 UTC requeue after the 11-11 host kills (BrokenProcessPool / killed trainer)
+# 2026-11-17 01:10 UTC xfile-names v1 (experiments/xfile_names_v1_eval.md): D first (v3m on GDN / DN), then C (m-a-p group with and without the block), then D on Long Code Arena
+# 2026-11-17 01:20 UTC E: fla-hub 1.3B on xfile-names v1 (fla-hub and m-a-p tokenizers give identical ids on the first 300 items; all items are kept, the analysis re-checks every item)
+# 2026-11-17 01:40 UTC RepoBench Java cross-file-only (883 items), after the main queue (experiments/v3m_extensions.md item 5)

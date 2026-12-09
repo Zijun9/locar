@@ -1,0 +1,2 @@
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting ctx --batch 8 --gen --suffix _full
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting noctx --batch 8 --gen --suffix _full

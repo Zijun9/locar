@@ -1,0 +1,2 @@
+python tpu/fix_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --mode ls --layers 13,14,15,16,17,18 --lam 1.0 --m 64 --suffix _ls1.0 --xla_cache /dev/shm/cs239s20/xla_cache
+python tpu/fix_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --mode vwbb --layers 10,17,18,20,21 --tau 0.5 --m 64 --limit 256 --batch 64 --suffix _bs64test --xla_cache /dev/shm/cs239s20/xla_cache

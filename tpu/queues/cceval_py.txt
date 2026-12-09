@@ -1,0 +1,14 @@
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting ctx --batch 8 --gen --suffix _full
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting noctx --batch 8 --gen --suffix _full
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting ctx --batch 8 --gen --suffix _full
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting noctx --batch 8 --gen --suffix _full
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting ctx --batch 8 --gen --suffix _full
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting noctx --batch 8 --gen --suffix _full
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-3-1 --tag gdn_h3 --setting ctx --batch 8 --gen --suffix _full
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-3-1 --tag gdn_h3 --setting noctx --batch 8 --gen --suffix _full
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-6-1 --tag gdn_h6 --setting ctx --batch 8 --gen --suffix _full
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-6-1 --tag gdn_h6 --setting noctx --batch 8 --gen --suffix _full
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-12-1 --tag gdn_h12 --setting ctx --batch 8 --gen --suffix _full
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-12-1 --tag gdn_h12 --setting noctx --batch 8 --gen --suffix _full
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-24-1 --tag gdn_h24 --setting ctx --batch 8 --gen --suffix _full
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-24-1 --tag gdn_h24 --setting noctx --batch 8 --gen --suffix _full

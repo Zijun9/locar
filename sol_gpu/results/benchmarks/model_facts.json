@@ -1,0 +1,188 @@
+[
+ {
+  "model": "Transformer",
+  "id": "m-a-p/transformer_1.3B_baseline",
+  "params_total": 1147766784,
+  "params_non_embedding": 1082230784,
+  "tied_embeddings": true,
+  "hidden": 2048,
+  "layers": 24,
+  "vocab": 32000,
+  "attention_layers": "all",
+  "linear_or_ssm_layers": 0,
+  "short_conv_kernel": "-",
+  "state_per_layer_heads\u00d7dk\u00d7dv": "-",
+  "position_encoding": "RoPE (\u03b8=10000.0) in attention layers",
+  "mixer_type": [
+   "Attention"
+  ]
+ },
+ {
+  "model": "GLA",
+  "id": "m-a-p/1.3B-100B-GLA-pure",
+  "params_total": 1299972096,
+  "params_non_embedding": 1234436096,
+  "tied_embeddings": true,
+  "hidden": 2048,
+  "layers": 24,
+  "vocab": 32000,
+  "attention_layers": [],
+  "linear_or_ssm_layers": 24,
+  "short_conv_kernel": "-",
+  "state_per_layer_heads\u00d7dk\u00d7dv": [
+   "8\u00d7128\u00d7256"
+  ],
+  "position_encoding": "none",
+  "mixer_type": [
+   "GatedLinearAttention"
+  ]
+ },
+ {
+  "model": "DeltaNet",
+  "id": "m-a-p/1.3B-100B-DeltaNet-pure",
+  "params_total": 1299750912,
+  "params_non_embedding": 1234214912,
+  "tied_embeddings": true,
+  "hidden": 2048,
+  "layers": 24,
+  "vocab": 32000,
+  "attention_layers": [],
+  "linear_or_ssm_layers": 24,
+  "short_conv_kernel": [
+   4
+  ],
+  "state_per_layer_heads\u00d7dk\u00d7dv": [
+   "8\u00d7256\u00d7256"
+  ],
+  "position_encoding": "none",
+  "mixer_type": [
+   "DeltaNet"
+  ]
+ },
+ {
+  "model": "GDN",
+  "id": "m-a-p/1.3B-100B-GatedDeltaNet-pure",
+  "params_total": 1466343808,
+  "params_non_embedding": 1335271808,
+  "tied_embeddings": false,
+  "hidden": 2048,
+  "layers": 24,
+  "vocab": 32000,
+  "attention_layers": [],
+  "linear_or_ssm_layers": 24,
+  "short_conv_kernel": [
+   4
+  ],
+  "state_per_layer_heads\u00d7dk\u00d7dv": [
+   "8\u00d7256\u00d7256"
+  ],
+  "position_encoding": "none",
+  "mixer_type": [
+   "GatedDeltaNet"
+  ]
+ },
+ {
+  "model": "GDN hybrid 3:1",
+  "id": "m-a-p/1.3B-100B-GatedDeltaNet-hybrid-3-1",
+  "params_total": 1398774016,
+  "params_non_embedding": 1267702016,
+  "tied_embeddings": false,
+  "hidden": 2048,
+  "layers": 24,
+  "vocab": 32000,
+  "attention_layers": [
+   2,
+   5,
+   8,
+   11,
+   14,
+   17,
+   20,
+   23
+  ],
+  "linear_or_ssm_layers": 16,
+  "short_conv_kernel": [
+   4
+  ],
+  "state_per_layer_heads\u00d7dk\u00d7dv": [
+   "8\u00d7256\u00d7256"
+  ],
+  "position_encoding": "RoPE (\u03b8=10000.0) in attention layers",
+  "mixer_type": [
+   "Attention",
+   "GatedDeltaNet"
+  ]
+ },
+ {
+  "model": "GDN hybrid 12:1",
+  "id": "m-a-p/1.3B-100B-GatedDeltaNet-hybrid-12-1",
+  "params_total": 1445257056,
+  "params_non_embedding": 1314185056,
+  "tied_embeddings": false,
+  "hidden": 2048,
+  "layers": 24,
+  "vocab": 32000,
+  "attention_layers": [
+   11,
+   23
+  ],
+  "linear_or_ssm_layers": 22,
+  "short_conv_kernel": [
+   4
+  ],
+  "state_per_layer_heads\u00d7dk\u00d7dv": [
+   "8\u00d7256\u00d7256"
+  ],
+  "position_encoding": "RoPE (\u03b8=10000.0) in attention layers",
+  "mixer_type": [
+   "Attention",
+   "GatedDeltaNet"
+  ]
+ },
+ {
+  "model": "Granite 1B dense",
+  "id": "ibm-granite/granite-4.0-1b-base",
+  "params_total": 1631750144,
+  "params_non_embedding": 1426229248,
+  "tied_embeddings": true,
+  "hidden": 2048,
+  "layers": 40,
+  "vocab": 100352,
+  "attention_layers": "all",
+  "linear_or_ssm_layers": 0,
+  "short_conv_kernel": "-",
+  "state_per_layer_heads\u00d7dk\u00d7dv": "-",
+  "position_encoding": "RoPE (\u03b8=10000000) in attention layers",
+  "mixer_type": [
+   "GraniteMoeHybridAttention"
+  ]
+ },
+ {
+  "model": "Granite 1B hybrid",
+  "id": "ibm-granite/granite-4.0-h-1b-base",
+  "params_total": 1461538368,
+  "params_non_embedding": 1307397696,
+  "tied_embeddings": true,
+  "hidden": 1536,
+  "layers": 40,
+  "vocab": 100352,
+  "attention_layers": [
+   5,
+   15,
+   25,
+   35
+  ],
+  "linear_or_ssm_layers": 36,
+  "short_conv_kernel": [
+   4
+  ],
+  "state_per_layer_heads\u00d7dk\u00d7dv": [
+   "48\u00d764\u00d7128"
+  ],
+  "position_encoding": "none (NoPE attention)",
+  "mixer_type": [
+   "GraniteMoeHybridAttention",
+   "GraniteMoeHybridMambaLayer"
+  ]
+ }
+]

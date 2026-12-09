@@ -1,0 +1,46 @@
+# CrossCodeEval Python
+# NVIDIA 8B acceptance (CrossCodeEval cross-file-only, vs Sol: T 93.9, Mamba-2 -3.9, hybrid -1.4)
+# B1 placement (CrossCodeEval Python, all items, teacher-forced; official = the _full runs)
+# fla-hub SlimPajama 1.3B / 2.7B: CrossCodeEval Python (third same-data group)
+# speed test (subset of CrossCodeEval Python; compare with the _full rows)
+# selective fix v2 (teacher-forced): (a) top-1 gate fields on the official prompt, (b) filtered repeat
+# Selective fix: repeat prompt with generation (ES for gated vs ungated repeat)
+# B3 protection sweep (teacher-forced, all items; s = kept fraction of beta / decay on protected tokens)
+# repeat_filt with generation (ES for the filtered repeat)
+# trim-only control: the in-file tokens repeat removes, no line inserted (does the ES drop come from trimming?)
+# Sol fixes on TPU (refresh / CAD / combo, Sol two-fold picks), generation, CCEval Python items with a cross-file block
+# P1: virtual write-back read-out at the restore layers (vwb additive / vwbn normalized / vwbb budget by readout share; ls = I4 ridge read), generation, all items with a cross-file block
+# identifier-trie logit bonus (trie_bias.py), GDN, generation; lam picked by strict two-fold; hard = mask
+# DAG++ gate feature: log-probs of the plain run own predicted identifier (min over its subtokens), teacher-forced
+# Sol fixes, GLA / DeltaNet
+# gate: GLA/DN P1 waits until the GDN P1 result is reviewed (touch results_tpu/P1_DECIDED; if held, the GLA/DN P1 lines are moved to tpu/queues/p1_held.txt first)
+# P1, GLA / DeltaNet
+# fold-clean layers for P1 (Sol halves): DN pickA / pickB, GLA pickB (GLA pickA = the existing vwbb0.5 run)
+# P1 + name-only CAD: vwbb0.5 with fold-clean layers (Sol halves; outside them md5) and CAD alpha from the other CAD half
+# batch-size check: token-identical to batch 16? (plain generation and P1, 256 items)
+# GLA-consistent P1 (glaa / glac), c x tau grid, both Sol layer picks, 1857 items; strict two-fold on Sol halves in the analysis
+# GDN P1 harm checks: teacher-forced NLL of the gold line (plain / first-identifier rule / every token); generation with the correction at every token
+# GDN irrelevant-snippet test: cross-file block from another repo (closest token length, seeded); plain (tau 2) and P1
+# Transformer + CAD (all items with a cross-file block; alpha by two-fold in the analysis)
+# same-code-path plain baselines (fix_eval, P1 gate never fires: tau 2) for GDN / DN on the 1857 items: batch shape alone changed 6-10% of predictions, so check the path effect
+# GDN vwbb0.5 checks: rerun with firing stats; random head budget; fake-name control (diagnostic, uses the gold name)
+# RepoBench Python (Sol cross-file-only 344 = rbxfile; secondary import-only = rbimport): GDN plain (tau 2: never fires) vs vwbb0.5, generation and teacher-forced
+# B3 v2: erase term only, a(I - s beta k k^T), write kept (teacher-forced, all items)
+# RepoBench rbxfile (344): GDN P1+CAD and CAD only (alpha 0.25, Sol rb_fix setting), combo generation; DN plain / P1 (both Sol picks, md5 split)
+# RepoBench Python cross_file_first 2k+4k
+# CrossCodeEval Java
+# RepoBench Java cross_file_first 2k+4k
+# cache-size sensitivity (rule change: cache every identifier token of the block = max_cache 2048 >= any block): GDN rbxfile 512/1024/2048, DN rbxfile 2048, GDN CCEval 2048
+# attention-over-cache baseline (same cache, layers, budget and first-identifier window; c by two-fold), and the read-out cost on one chip
+# P1 on CrossCodeEval Java (GDN / DN), Python-picked layers and settings, no re-pick (DN: both Sol picks, md5 split in the analysis)
+# same-path plain for Java P1
+# DeltaNet CCEval with the uncapped cache (default rule from 2026-11-09), both Sol picks, md5/Sol-half composite in the analysis
+# layer ablation of the read-out (GDN, CCEval 1857, uncapped cache, same total budget = 64 x 5 x heads)
+# GDN read-out + CAD on RepoBench rbxfile, uncapped cache (alpha 0.25 = Sol rb_fix setting)
+# layer-pick rule check on m-a-p (retention right-minus-wrong readout share, picked per Sol half; uncapped cache)
+# fla-hub DeltaNet 1.3B read-out (pass for both: run fla-hub DeltaNet 1.3B); layers from retention on md5 halves
+# read-out sensitivity, GDN CCEval (not a re-pick): gate threshold tau and budget per head m
+# DeltaNet RepoBench read-out with layers picked from the RepoBench retention (md5 halves, fold-clean)
+# fla-hub DeltaNet 1.3B: tau 0.6 / 0.7 and half budget (m 32), each with both md5-half layer picks; strict two-fold within fla-hub in the analysis
+# rate-calibrated gate (f = fraction of budgeted entries passing per head, set at the first decode step), pre-registered 2026-11-09 19:10
+# read-out on the gdn_h24 hybrid: layers (linear-layer ordinals) from retention on md5 halves

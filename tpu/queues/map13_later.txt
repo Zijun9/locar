@@ -1,0 +1,102 @@
+# RepoBench Python in_file (EM/ES only)
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-3-1 --tag gdn_h3 --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-3-1 --tag gdn_h3 --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-6-1 --tag gdn_h6 --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-6-1 --tag gdn_h6 --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-12-1 --tag gdn_h12 --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-12-1 --tag gdn_h12 --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-24-1 --tag gdn_h24 --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-24-1 --tag gdn_h24 --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting in_file
+# RepoBench Java in_file (EM/ES only)
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-3-1 --tag gdn_h3 --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-3-1 --tag gdn_h3 --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-6-1 --tag gdn_h6 --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-6-1 --tag gdn_h6 --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-12-1 --tag gdn_h12 --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-12-1 --tag gdn_h12 --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-24-1 --tag gdn_h24 --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting in_file
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-24-1 --tag gdn_h24 --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting in_file
+# CrossCodeEval TypeScript
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting ctx --batch 8 --gen --suffix _full --lang typescript
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting noctx --batch 8 --gen --suffix _full --lang typescript
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting ctx --batch 8 --gen --suffix _full --lang typescript
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting noctx --batch 8 --gen --suffix _full --lang typescript
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting ctx --batch 8 --gen --suffix _full --lang typescript
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting noctx --batch 8 --gen --suffix _full --lang typescript
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting ctx --batch 8 --gen --suffix _full --lang typescript
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting noctx --batch 8 --gen --suffix _full --lang typescript
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-3-1 --tag gdn_h3 --setting ctx --batch 8 --gen --suffix _full --lang typescript
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-3-1 --tag gdn_h3 --setting noctx --batch 8 --gen --suffix _full --lang typescript
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-6-1 --tag gdn_h6 --setting ctx --batch 8 --gen --suffix _full --lang typescript
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-6-1 --tag gdn_h6 --setting noctx --batch 8 --gen --suffix _full --lang typescript
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-12-1 --tag gdn_h12 --setting ctx --batch 8 --gen --suffix _full --lang typescript
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-12-1 --tag gdn_h12 --setting noctx --batch 8 --gen --suffix _full --lang typescript
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-24-1 --tag gdn_h24 --setting ctx --batch 8 --gen --suffix _full --lang typescript
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-24-1 --tag gdn_h24 --setting noctx --batch 8 --gen --suffix _full --lang typescript
+# CrossCodeEval C#
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting ctx --batch 8 --gen --suffix _full --lang csharp
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting noctx --batch 8 --gen --suffix _full --lang csharp
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting ctx --batch 8 --gen --suffix _full --lang csharp
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting noctx --batch 8 --gen --suffix _full --lang csharp
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting ctx --batch 8 --gen --suffix _full --lang csharp
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting noctx --batch 8 --gen --suffix _full --lang csharp
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting ctx --batch 8 --gen --suffix _full --lang csharp
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting noctx --batch 8 --gen --suffix _full --lang csharp
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-3-1 --tag gdn_h3 --setting ctx --batch 8 --gen --suffix _full --lang csharp
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-3-1 --tag gdn_h3 --setting noctx --batch 8 --gen --suffix _full --lang csharp
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-6-1 --tag gdn_h6 --setting ctx --batch 8 --gen --suffix _full --lang csharp
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-6-1 --tag gdn_h6 --setting noctx --batch 8 --gen --suffix _full --lang csharp
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-12-1 --tag gdn_h12 --setting ctx --batch 8 --gen --suffix _full --lang csharp
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-12-1 --tag gdn_h12 --setting noctx --batch 8 --gen --suffix _full --lang csharp
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-24-1 --tag gdn_h24 --setting ctx --batch 8 --gen --suffix _full --lang csharp
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-24-1 --tag gdn_h24 --setting noctx --batch 8 --gen --suffix _full --lang csharp
+# RepoBench Python cross_file_random
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-3-1 --tag gdn_h3 --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-3-1 --tag gdn_h3 --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-6-1 --tag gdn_h6 --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-6-1 --tag gdn_h6 --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-12-1 --tag gdn_h12 --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-12-1 --tag gdn_h12 --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-24-1 --tag gdn_h24 --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-24-1 --tag gdn_h24 --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang python --rb_setting cross_file_random
+# RepoBench Java cross_file_random
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-3-1 --tag gdn_h3 --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-3-1 --tag gdn_h3 --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-6-1 --tag gdn_h6 --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-6-1 --tag gdn_h6 --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-12-1 --tag gdn_h12 --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-12-1 --tag gdn_h12 --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-24-1 --tag gdn_h24 --setting ctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting cross_file_random
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-24-1 --tag gdn_h24 --setting noctx --batch 8 --gen --suffix _full --bench repobench --lang java --rb_setting cross_file_random

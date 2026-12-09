@@ -1,0 +1,35 @@
+{
+ "model": "m-a-p/1.3B-100B-GatedDeltaNet-pure",
+ "acc": {
+  "def32_natural": {
+   "prefix": 0.38666666666666666,
+   "full": 0.043333333333333335,
+   "n": 300
+  },
+  "def32_decay_only": {
+   "prefix": 0.5966666666666667,
+   "full": 0.056666666666666664,
+   "n": 300
+  },
+  "def32_no_decay": {
+   "prefix": 0.45666666666666667,
+   "full": 0.056666666666666664,
+   "n": 300
+  },
+  "rep32_natural": {
+   "prefix": 0.62,
+   "full": 0.05333333333333334,
+   "n": 300
+  },
+  "rep32_decay_only": {
+   "prefix": 0.6,
+   "full": 0.06,
+   "n": 300
+  },
+  "rep32_no_decay": {
+   "prefix": 0.68,
+   "full": 0.09,
+   "n": 300
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "model": "m-a-p/1.3B-100B-GatedDeltaNet-pure",
+ "unit_chunk_vs_recurrent": {
+  "random": 1.043081283569336e-07,
+  "correlated": 2.6263296604156494e-07
+ },
+ "cpu_fp32_s": 3.004956007003784,
+ "xla_fp32_highest": {
+  "max_abs_logit_diff": 0.0016210079193115234,
+  "mean_abs_logit_diff": 4.208507380099036e-05,
+  "max_abs_logprob_diff": 0.0014476776123046875,
+  "top1_agree": 1.0,
+  "nll_ref": 3.879927635192871,
+  "nll_out": 3.8799288272857666,
+  "first_run_incl_compile_s": 66.42941737174988,
+  "steady_s": 0.6738584041595459,
+  "compile_count": 1,
+  "cpu_fallback_ops": []
+ },
+ "xla_fp32_default": {
+  "max_abs_logit_diff": 0.24363327026367188,
+  "mean_abs_logit_diff": 0.009579549543559551,
+  "max_abs_logprob_diff": 0.25574445724487305,
+  "top1_agree": 0.9970703125,
+  "nll_ref": 3.879927635192871,
+  "nll_out": 3.8813393115997314,
+  "first_run_incl_compile_s": 51.63857340812683,
+  "steady_s": 0.612011194229126,
+  "compile_count": 1,
+  "cpu_fallback_ops": []
+ },
+ "xla_bf16": {
+  "max_abs_logit_diff": 0.1747450828552246,
+  "mean_abs_logit_diff": 0.016534414142370224,
+  "max_abs_logprob_diff": 0.2716541290283203,
+  "top1_agree": 0.990234375,
+  "nll_ref": 3.879927635192871,
+  "nll_out": 3.879161834716797,
+  "first_run_incl_compile_s": 54.23653721809387,
+  "steady_s": 0.6209573745727539,
+  "compile_count": 1,
+  "cpu_fallback_ops": []
+ }
+}

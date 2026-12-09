@@ -1,0 +1,35 @@
+{
+ "model": "m-a-p/1.3B-100B-GLA-pure",
+ "acc": {
+  "def32_natural": {
+   "prefix": 0.2,
+   "full": 0.04,
+   "n": 300
+  },
+  "def32_decay_only": {
+   "prefix": 0.22,
+   "full": 0.02666666666666667,
+   "n": 300
+  },
+  "def32_no_decay": {
+   "prefix": 0.016666666666666666,
+   "full": 0.0,
+   "n": 300
+  },
+  "rep32_natural": {
+   "prefix": 0.21333333333333335,
+   "full": 0.03,
+   "n": 300
+  },
+  "rep32_decay_only": {
+   "prefix": 0.31333333333333335,
+   "full": 0.03333333333333333,
+   "n": 300
+  },
+  "rep32_no_decay": {
+   "prefix": 0.02,
+   "full": 0.0,
+   "n": 300
+  }
+ }
+}

@@ -1,0 +1,12 @@
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting ctx --subset xfile
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting noctx --subset xfile
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting ctx --subset xfile
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting noctx --subset xfile
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting ctx --subset xfile
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting noctx --subset xfile
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting ctx --subset xfile
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting noctx --subset xfile
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-3-1 --tag gdn_h3 --setting ctx --subset xfile
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-3-1 --tag gdn_h3 --setting noctx --subset xfile
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-12-1 --tag gdn_h12 --setting ctx --subset xfile
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-hybrid-12-1 --tag gdn_h12 --setting noctx --subset xfile

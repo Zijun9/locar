@@ -1,0 +1,12 @@
+# P2 parked 2026-11-07 (coordinator: not run; code kept)
+# P2: signatures-only cross-file block (a: sig; b: sig + repeat_filt identifiers at the end of the block), with generation
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting ctx --batch 32 --lm_slots 32 --gen --gen_batch 16 --placement sig --suffix _sig --xla_cache /dev/shm/cs239s20/xla_cache
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting ctx --batch 32 --lm_slots 32 --gen --gen_batch 16 --placement sig --suffix _sig --xla_cache /dev/shm/cs239s20/xla_cache
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting ctx --batch 32 --lm_slots 32 --gen --gen_batch 16 --placement sig_rep --suffix _sig_rep --xla_cache /dev/shm/cs239s20/xla_cache
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting ctx --batch 32 --lm_slots 32 --gen --gen_batch 16 --placement sig_rep --suffix _sig_rep --xla_cache /dev/shm/cs239s20/xla_cache
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting ctx --batch 32 --lm_slots 32 --gen --gen_batch 16 --placement sig_rep --suffix _sig_rep --xla_cache /dev/shm/cs239s20/xla_cache
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting ctx --batch 32 --lm_slots 32 --gen --gen_batch 16 --placement sig_rep --suffix _sig_rep --xla_cache /dev/shm/cs239s20/xla_cache
+python tpu/tf_eval.py --model m-a-p/transformer_1.3B_baseline --tag transformer --setting ctx --batch 32 --lm_slots 32 --gen --gen_batch 16 --placement sig_cand --suffix _sig_cand --xla_cache /dev/shm/cs239s20/xla_cache
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GatedDeltaNet-pure --tag gdn --setting ctx --batch 32 --lm_slots 32 --gen --gen_batch 16 --placement sig_cand --suffix _sig_cand --xla_cache /dev/shm/cs239s20/xla_cache
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-DeltaNet-pure --tag deltanet --setting ctx --batch 32 --lm_slots 32 --gen --gen_batch 16 --placement sig_cand --suffix _sig_cand --xla_cache /dev/shm/cs239s20/xla_cache
+python tpu/tf_eval.py --model m-a-p/1.3B-100B-GLA-pure --tag gla --setting ctx --batch 32 --lm_slots 32 --gen --gen_batch 16 --placement sig_cand --suffix _sig_cand --xla_cache /dev/shm/cs239s20/xla_cache

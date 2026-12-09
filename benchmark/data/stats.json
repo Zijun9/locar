@@ -1,0 +1,248 @@
+{
+ "pool_before_filters": {
+  "method_call": 2274,
+  "keyword_argument": 2445,
+  "attribute": 2990,
+  "drop:string_or_comment": 4486,
+  "function_call": 3044,
+  "drop:other": 4445,
+  "constant": 1211,
+  "class_name": 5171,
+  "drop:defined_on_this_line": 596,
+  "drop:new_variable": 5805,
+  "drop:import_line": 2
+ },
+ "dropped_by_filters": {
+  "attribute/generic_name": 1464,
+  "attribute/inside_docstring": 45,
+  "attribute/self_attribute_definition": 311,
+  "attribute/self_member_usage_only": 66,
+  "class_name/generic_name": 1163,
+  "class_name/inside_docstring": 210,
+  "class_name/self_attribute_definition": 7,
+  "class_name/self_member_usage_only": 1,
+  "class_name/typing_name": 19,
+  "constant/generic_name": 189,
+  "constant/inside_docstring": 41,
+  "constant/self_attribute_definition": 2,
+  "function_call/generic_name": 717,
+  "function_call/inside_docstring": 99,
+  "function_call/typing_name": 1,
+  "keyword_argument/generic_name": 1381,
+  "keyword_argument/inside_docstring": 26,
+  "keyword_argument/library_call_keyword": 74,
+  "keyword_argument/parameter_definition": 135,
+  "method_call/generic_name": 1401,
+  "method_call/inside_docstring": 23,
+  "method_call/self_member_usage_only": 65
+ },
+ "pool": {
+  "method_call": 785,
+  "keyword_argument": 829,
+  "attribute": 1104,
+  "function_call": 2227,
+  "constant": 979,
+  "class_name": 3771
+ },
+ "distance_bins": [
+  "<800",
+  "800-1299",
+  ">=1300"
+ ],
+ "pool_per_cell": {
+  "attribute/800-1299": 371,
+  "attribute/<800": 341,
+  "attribute/>=1300": 392,
+  "class_name/800-1299": 1035,
+  "class_name/<800": 1033,
+  "class_name/>=1300": 1703,
+  "constant/800-1299": 294,
+  "constant/<800": 311,
+  "constant/>=1300": 374,
+  "function_call/800-1299": 729,
+  "function_call/<800": 558,
+  "function_call/>=1300": 940,
+  "keyword_argument/800-1299": 281,
+  "keyword_argument/<800": 259,
+  "keyword_argument/>=1300": 289,
+  "method_call/800-1299": 251,
+  "method_call/<800": 256,
+  "method_call/>=1300": 278
+ },
+ "benchmark": {
+  "method_call": {
+   "n": 642,
+   "sources": {
+    "cceval/official": 118,
+    "repobench_cross_file_first/earlier_line": 211,
+    "repobench_cross_file_first/official": 60,
+    "repobench_cross_file_random/earlier_line": 208,
+    "repobench_cross_file_random/official": 45
+   },
+   "repos": 424,
+   "import_masked": 1,
+   "block_kind": {
+    "def_method": 370,
+    "usage_only": 258,
+    "def_self_attribute": 4,
+    "def_local_variable": 4,
+    "def_module_variable": 3,
+    "def_parameter": 2,
+    "def_class_attribute": 1
+   },
+   "distance_bins": {
+    "<800": 214,
+    "800-1299": 214,
+    ">=1300": 214
+   },
+   "name_ntok_mean": 3.77,
+   "distance_tokens_median": 1071,
+   "prompt_tokens_median": 1954
+  },
+  "attribute": {
+   "n": 642,
+   "sources": {
+    "cceval/official": 76,
+    "repobench_cross_file_first/earlier_line": 229,
+    "repobench_cross_file_first/official": 76,
+    "repobench_cross_file_random/earlier_line": 228,
+    "repobench_cross_file_random/official": 33
+   },
+   "repos": 428,
+   "import_masked": 1,
+   "block_kind": {
+    "def_self_attribute": 182,
+    "usage_only": 157,
+    "def_class_attribute": 112,
+    "def_parameter": 107,
+    "def_method": 40,
+    "def_function": 22,
+    "def_local_variable": 14,
+    "def_module_variable": 8
+   },
+   "distance_bins": {
+    "<800": 214,
+    "800-1299": 214,
+    ">=1300": 214
+   },
+   "name_ntok_mean": 3.28,
+   "distance_tokens_median": 1043,
+   "prompt_tokens_median": 1961
+  },
+  "constant": {
+   "n": 642,
+   "sources": {
+    "cceval/official": 20,
+    "repobench_cross_file_first/earlier_line": 199,
+    "repobench_cross_file_first/official": 140,
+    "repobench_cross_file_random/earlier_line": 199,
+    "repobench_cross_file_random/official": 84
+   },
+   "repos": 320,
+   "import_masked": 252,
+   "block_kind": {
+    "def_module_variable": 355,
+    "def_class_attribute": 172,
+    "usage_only": 101,
+    "def_function": 5,
+    "imported": 3,
+    "def_parameter": 3,
+    "def_method": 2,
+    "def_self_attribute": 1
+   },
+   "distance_bins": {
+    "<800": 214,
+    "800-1299": 214,
+    ">=1300": 214
+   },
+   "name_ntok_mean": 5.43,
+   "distance_tokens_median": 1058,
+   "prompt_tokens_median": 1737
+  },
+  "keyword_argument": {
+   "n": 642,
+   "sources": {
+    "cceval/official": 31,
+    "repobench_cross_file_first/earlier_line": 197,
+    "repobench_cross_file_first/official": 161,
+    "repobench_cross_file_random/earlier_line": 207,
+    "repobench_cross_file_random/official": 46
+   },
+   "repos": 422,
+   "import_masked": 0,
+   "block_kind": {
+    "def_parameter": 370,
+    "def_self_attribute": 119,
+    "usage_only": 77,
+    "def_class_attribute": 60,
+    "def_method": 7,
+    "def_local_variable": 6,
+    "def_module_variable": 2,
+    "def_function": 1
+   },
+   "distance_bins": {
+    "<800": 214,
+    "800-1299": 214,
+    ">=1300": 214
+   },
+   "name_ntok_mean": 2.88,
+   "distance_tokens_median": 1086,
+   "prompt_tokens_median": 1955
+  },
+  "class_name": {
+   "n": 642,
+   "sources": {
+    "cceval/official": 21,
+    "repobench_cross_file_first/earlier_line": 168,
+    "repobench_cross_file_first/official": 168,
+    "repobench_cross_file_random/earlier_line": 168,
+    "repobench_cross_file_random/official": 117
+   },
+   "repos": 462,
+   "import_masked": 444,
+   "block_kind": {
+    "def_class": 519,
+    "usage_only": 108,
+    "imported": 4,
+    "def_function": 4,
+    "def_class_attribute": 4,
+    "def_parameter": 2,
+    "def_self_attribute": 1
+   },
+   "distance_bins": {
+    "<800": 214,
+    "800-1299": 214,
+    ">=1300": 214
+   },
+   "name_ntok_mean": 3.44,
+   "distance_tokens_median": 1088,
+   "prompt_tokens_median": 1947
+  },
+  "function_call": {
+   "n": 642,
+   "sources": {
+    "cceval/official": 94,
+    "repobench_cross_file_first/earlier_line": 152,
+    "repobench_cross_file_first/official": 152,
+    "repobench_cross_file_random/earlier_line": 149,
+    "repobench_cross_file_random/official": 95
+   },
+   "repos": 489,
+   "import_masked": 324,
+   "block_kind": {
+    "def_function": 581,
+    "usage_only": 59,
+    "imported": 1,
+    "def_module_variable": 1
+   },
+   "distance_bins": {
+    "<800": 214,
+    "800-1299": 214,
+    ">=1300": 214
+   },
+   "name_ntok_mean": 5.17,
+   "distance_tokens_median": 1082,
+   "prompt_tokens_median": 1685
+  }
+ }
+}

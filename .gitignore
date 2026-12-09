@@ -1,0 +1,41 @@
+__pycache__/
+*.pyc
+.env
+*.env
+# model weights / caches (none in repo today, guard anyway)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+hf_cache/
+wandb/
+# slurm / run noise
+*.out
+slurm-*.out
+# per-example outputs and logs stay on Sol
+results/**/*.jsonl
+results/**/*.log
+results/**/*.out
+results/**/logs/
+results/phase2_logs/
+results/phase3_logs/
+
+# TPU VM results: only summaries (markdown, small json, id lists) are tracked; per-item outputs, tensors and logs
+# are not released
+results_tpu/*
+!results_tpu/*.md
+!results_tpu/sol_halves.json
+!results_tpu/diag_rb_vs_cc.json
+!results_tpu/layer_ablation_sets.json
+!results_tpu/dn_rbpick.json
+!results_tpu/gdn_h24_picks.json
+!results_tpu/p1cad_ids/
+!results_tpu/lca_ids/
+tpu/queues/*.lock
+
+# xfile-names v1: built items stay out of git (rebuild with benchmark/build.py); stats and id list are tracked
+benchmark/data/*
+!benchmark/data/stats.json
+!benchmark/data/item_ids.tsv
