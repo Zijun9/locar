@@ -1,4 +1,4 @@
-# Where Linear-Attention Code Models Lose Cross-File Names, and How to Read Them Back
+# Where Linear-Attention Code Models Lose Cross-File Names and How to Read Them Back
 
 Code, result tables and the xfile-names benchmark for the UCLA CS239 (Fall 2026) course project report
 *Where Linear-Attention Code Models Lose Cross-File Names and How to Read Them Back*
